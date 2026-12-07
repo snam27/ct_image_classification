@@ -1,7 +1,7 @@
 # OrganSMNIST 장기 분류: ResNet18 Scratch vs Transfer Learning
 
 > 이 문서는 연구·교육 목적의 프로젝트 정리입니다. 실제 환자의 진단이나 임상적 의사결정에 사용하지 않습니다.
-> `( )` 또는 `TODO` 표시는 실험 결과를 보고 채울 부분입니다.
+
 
 ## 목차
 1. [프로젝트 목적 및 문제 정의](#1-프로젝트-목적-및-문제-정의)
@@ -449,13 +449,9 @@ VLM의 설명은 가설로만 보고, 직접 확인한 결과(Confusion Matrix, 
 | **liver, lung은 Test에서도 안정적** (F1 0.97~0.99, lung 좌/우 혼동 1.1%) | 명확한 단서(밝기, 심장 위치)가 있는 클래스는 환자가 바뀌어도 유지된다 |
 | **클래스 구성 차이** | Validation은 쉬운 heart·lung 비중이 31.9%(782장)로 Test(15.2%)의 2배이고, 어려운 kidney 비중은 12.2%로 Test(15.8%)보다 작다 → Validation Accuracy가 부풀려졌다. 다만 Macro F1도 크게 떨어져, 분포 차이만으로는 설명되지 않는다 |
 
-### 공개 벤치마크와 비교 (참고)
-MedMNIST v2 논문의 OrganSMNIST Test Accuracy: ResNet-18 (28) 0.782, ResNet-18 (224) 0.778, ResNet-50 (224) 0.785, AutoKeras 0.813.
-최종 모델의 Test Accuracy **0.846**은 이보다 높다. 단 벤치마크는 28×28 원본(224는 28에서 확대) 기준이고 본 프로젝트는 128×128 버전이라 조건이 같지 않으므로 참고용으로만 본다.
-
 ### 결론
 - 최종 모델(I1)의 Test 성능: **Accuracy 0.846, Macro F1 0.801, 좌/우 혼동률 23.0%**
-- Validation 대비 하락은 크지만, 이 데이터셋에서 ResNet18로 기대할 수 있는 수준보다 낮은 결과는 아니다.
+- Validation 대비 하락이 큰 편이다.
 - 성능 하락의 대부분은 **좌/우 쌍(femur, kidney)**과 **kidney와 인접 장기(pancreas, spleen)의 혼동**에서 나온다. 좌/우 쌍 4개 클래스를 제외한 7개 클래스는 Test F1 0.86~0.99로 안정적이다.
 - 작은 Validation(16개 CT)이 Test 성능을 과대평가했으며, 특히 kidney 좌/우 구분 능력이 그렇다.
 
